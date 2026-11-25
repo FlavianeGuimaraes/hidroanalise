@@ -1,4 +1,6 @@
 // lib/domain/poco.dart
+import 'camadas.dart';
+
 class Poco {
   Poco([Map<String, dynamic>? d])
       : data = d ??
@@ -6,7 +8,18 @@ class Poco {
 
   final Map<String, dynamic> data;
 
-  Poco copy() => Poco(Map<String, dynamic>.from(data));
+  /// Cópia profunda: as camadas também são copiadas, para que editar o
+  /// rascunho não altere o poço original antes de salvar.
+  Poco copy() {
+    final m = Map<String, dynamic>.from(data);
+    if (m['layers'] is List) {
+      m['layers'] = (m['layers'] as List)
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+    }
+    return Poco(m);
+  }
+
   double? n(String k) => (data[k] as num?)?.toDouble();
   String s(String k) => (data[k] as String?) ?? '';
 
@@ -23,6 +36,13 @@ class Poco {
   double? get hoursDay => n('hoursDay');
   double? get lat => n('lat');
   double? get lon => n('lon');
+
+  /// Camadas litológicas (vazio = perfil ilustrativo).
+  List<Camada> get layers => ((data['layers'] as List?) ?? const [])
+      .map((e) => Camada.fromMap(Map<String, dynamic>.from(e as Map)))
+      .toList();
+  set layers(List<Camada> v) =>
+      data['layers'] = v.map((c) => c.toMap()).toList();
 
   /// Campos mínimos para calcular.
   bool get hasData =>

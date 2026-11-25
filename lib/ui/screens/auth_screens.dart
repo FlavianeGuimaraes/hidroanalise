@@ -111,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: AppColors.cyan)),
-                Text('Apoio à análise de poços tubulares',
+                Text('Apoio à análise de águas subterrâneas',
                     style: TextStyle(fontSize: 12, color: muted)),
                 const SizedBox(height: 26),
                 CardBox(

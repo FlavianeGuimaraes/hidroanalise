@@ -98,7 +98,7 @@ Utm toUtm(double lat, double lon) {
   var north = 0.9996 * aa * x;
   if (lat < 0) north += 10000000;
   const bands = 'CDEFGHJKLMNPQRSTUVWX';
-  final b = bands[(((lat + 80) / 8).floor()).clamp(0, 19)];
+  final b = bands[(((lat + 80) / 8).floor()).clamp(0, 19).toInt()];
   return Utm(zone, b, lat < 0, east, north);
 }
 
