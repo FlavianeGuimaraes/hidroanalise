@@ -20,35 +20,39 @@ class _HomeShellState extends State<HomeShell> {
         body: IndexedStack(index: _index, children: [
           HomeScreen(onGo: _go),
           const ProjectsScreen(),
-          const LibraryScreen(),
+          // a seta de voltar da Biblioteca leva à página principal (aba Início)
+          LibraryScreen(onHome: () => _go(0)),
           const MapScreen(),
           const SettingsScreen(),
         ]),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: _go,
-          destinations: const [
-            NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
-                label: 'Início'),
-            NavigationDestination(
-                icon: Icon(Icons.folder_outlined),
-                selectedIcon: Icon(Icons.folder),
-                label: 'Projetos'),
-            NavigationDestination(
-                icon: Icon(Icons.menu_book_outlined),
-                selectedIcon: Icon(Icons.menu_book),
-                label: 'Aprender'),
-            NavigationDestination(
-                icon: Icon(Icons.place_outlined),
-                selectedIcon: Icon(Icons.place),
-                label: 'Mapa'),
-            NavigationDestination(
-                icon: Icon(Icons.settings_outlined),
-                selectedIcon: Icon(Icons.settings),
-                label: 'Ajustes'),
-          ],
-        ),
+        // na Biblioteca (aba 2) a barra inferior some; só a seta de voltar fica
+        bottomNavigationBar: _index == 2
+            ? null
+            : NavigationBar(
+                selectedIndex: _index,
+                onDestinationSelected: _go,
+                destinations: const [
+                  NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home),
+                      label: 'Início'),
+                  NavigationDestination(
+                      icon: Icon(Icons.folder_outlined),
+                      selectedIcon: Icon(Icons.folder),
+                      label: 'Projetos'),
+                  NavigationDestination(
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book),
+                      label: 'Aprender'),
+                  NavigationDestination(
+                      icon: Icon(Icons.place_outlined),
+                      selectedIcon: Icon(Icons.place),
+                      label: 'Mapa'),
+                  NavigationDestination(
+                      icon: Icon(Icons.settings_outlined),
+                      selectedIcon: Icon(Icons.settings),
+                      label: 'Ajustes'),
+                ],
+              ),
       );
 }

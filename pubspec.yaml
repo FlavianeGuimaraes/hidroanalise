@@ -17,8 +17,14 @@ dependencies:
   printing: ^5.14.3
   provider: ^6.1.2
   shared_preferences: ^2.2.3
+  url_launcher: ^6.3.2
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/municipios_ma.geojson
+    - assets/municipios_ma_nomes.json
+
 dependency_overrides:
   archive: 4.4.0
